@@ -1,0 +1,59 @@
+{
+	"name": "Cotlet endpoint call",
+	"nodes": [
+		{
+			"parameters": {},
+			"id": "7d1c0f0e-1f4a-4b7e-9a31-0c5a2d9e1a01",
+			"name": "Manual Trigger",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"resource": "endpoint",
+				"operation": "call",
+				"endpoint": {
+					"__rl": true,
+					"mode": "name",
+					"value": "jobs_for_day"
+				},
+				"inputMode": "json",
+				"inputJson": "{\n  \"date\": \"2026-12-01\"\n}"
+			},
+			"id": "7d1c0f0e-1f4a-4b7e-9a31-0c5a2d9e1a02",
+			"name": "Cotlet",
+			"type": "n8n-nodes-cotlet.cotlet",
+			"typeVersion": 1,
+			"position": [260, 0]
+		},
+		{
+			"parameters": {
+				"assignments": {
+					"assignments": [
+						{
+							"id": "a1",
+							"name": "run_id",
+							"value": "={{ $json._cotlet.run_id }}",
+							"type": "string"
+						}
+					]
+				},
+				"includeOtherFields": true,
+				"options": {}
+			},
+			"id": "7d1c0f0e-1f4a-4b7e-9a31-0c5a2d9e1a03",
+			"name": "Set",
+			"type": "n8n-nodes-base.set",
+			"typeVersion": 3.4,
+			"position": [520, 0]
+		}
+	],
+	"connections": {
+		"Manual Trigger": { "main": [[{ "node": "Cotlet", "type": "main", "index": 0 }]] },
+		"Cotlet": { "main": [[{ "node": "Set", "type": "main", "index": 0 }]] }
+	},
+	"pinData": {},
+	"active": false,
+	"settings": {}
+}
